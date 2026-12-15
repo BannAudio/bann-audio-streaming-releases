@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "target": "compact-mpd/sylphid2",
+  "packages": {
+    "mpd": {
+      "version": "0.24.6-1+sylphid8~deb13u1",
+      "sha256": "c37792e09eb35a74f99e54c1c863a93ba54b3329c3d7a636a86f1e1f59e8bb21"
+    },
+    "upmpdcli": {
+      "version": "1.10.1-1+sylphid4~deb13u1",
+      "sha256": "da74d96b900901ab912c74f251e80a42aafc547e46dc5f7b024c9d0be5cf6fa2"
+    }
+  }
+}

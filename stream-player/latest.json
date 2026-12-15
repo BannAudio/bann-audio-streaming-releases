@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "target": "stream-player",
+  "packages": {
+    "bann-audio-stream-player": {
+      "version": "1.3.2-2",
+      "sha256": "9753d872e7b685c34b8cc10084892f3e771340bcf7c0e3c081e212ce1c359f2c"
+    }
+  }
+}
