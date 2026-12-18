@@ -7,8 +7,8 @@
       "sha256": "3fee4cd4f0084706561281b1d44aaa389bffebffcfac6970f82f933e2fb61514"
     },
     "upmpdcli": {
-      "version": "1.10.1-1+sylphid4",
-      "sha256": "ca7ea4def0f7e8bada5e7755e0af4b6cfac23bc9c80975b526bb177031280a2c"
+      "version": "1.10.1-1+sylphid5",
+      "sha256": "1a7f5230b267c05391bd4fd7109fad13b627b818af7c4ab3e67da4a6940055b5"
     }
   }
 }
