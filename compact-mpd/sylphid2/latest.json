@@ -3,8 +3,8 @@
   "target": "compact-mpd/sylphid2",
   "packages": {
     "mpd": {
-      "version": "0.24.6-1+sylphid8~deb13u1",
-      "sha256": "c37792e09eb35a74f99e54c1c863a93ba54b3329c3d7a636a86f1e1f59e8bb21"
+      "version": "0.24.6-1+sylphid9~deb13u1",
+      "sha256": "ef8eb8579e1e4b09fbcaf977786fc0827e88026826a815a7212bca3e7474c6b2"
     },
     "upmpdcli": {
       "version": "1.10.1-1+sylphid5~deb13u1",
