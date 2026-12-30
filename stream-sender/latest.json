@@ -1,8 +1,8 @@
 {
   "format": 1,
   "target": "stream-sender",
-  "version": "1.2.0",
   "platform": "win-x86",
+  "version": "1.2.0",
   "url": "https://github.com/BannAudio/bann-audio-streaming-releases/releases/download/stream-sender-1.2.0/BannAudioStreamSender-1.2.0-x86.msi",
   "size": 48855552,
   "sha256": "8b835623d21030fc41c3c96015c156190da40c470fe8f8ef2b2311d803f5788c"
