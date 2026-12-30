@@ -1,6 +1,6 @@
 # Bann Audio Stream Sender
 
-Windows PC에서 재생하는 소리를 같은 네트워크의 오디오 기기로 전송합니다.
+Windows PC에서 재생하는 소리를 실피드와 같은 네트워크의 오디오 기기로 전송합니다. 반오디오 자체 개발 고속 스트림 프로토콜과 UPnP/DLNA, Roon(서버)을 지원합니다.
 
 **[Windows용 MSI 다운로드 · 1.2.0](https://github.com/BannAudio/bann-audio-streaming-releases/releases/download/stream-sender-1.2.0/BannAudioStreamSender-1.2.0-x86.msi)**　[릴리스 정보](https://github.com/BannAudio/bann-audio-streaming-releases/releases/tag/stream-sender-1.2.0)　[SHA-256 확인 파일](https://github.com/BannAudio/bann-audio-streaming-releases/releases/download/stream-sender-1.2.0/SHA256SUMS)
 
