@@ -4,6 +4,8 @@ Windows PC에서 재생하는 소리를 실피드와 같은 네트워크의 오�
 
 **[Windows용 MSI 다운로드 · 1.2.0](https://github.com/BannAudio/bann-audio-streaming-releases/releases/download/stream-sender-1.2.0/BannAudioStreamSender-1.2.0-x86.msi)**　[릴리스 정보](https://github.com/BannAudio/bann-audio-streaming-releases/releases/tag/stream-sender-1.2.0)　[SHA-256 확인 파일](https://github.com/BannAudio/bann-audio-streaming-releases/releases/download/stream-sender-1.2.0/SHA256SUMS)
 
+**[간단 사용 설명서](guide.md)** · 실피드 연결부터 UPnP·Roon 설정, 소리가 나지 않거나 끊길 때 확인할 사항까지
+
 ## 설치와 시작
 
 1. Windows 10 또는 11에서 MSI를 실행합니다. 32비트(x86) 프로그램이며 64비트 Windows에서도 사용할 수 있습니다. .NET 10 런타임을 포함합니다.
