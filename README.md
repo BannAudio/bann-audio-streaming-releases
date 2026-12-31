@@ -4,3 +4,11 @@ Bann Audio Stream Sender와 Stream Player의 공식 배포 저장소입니다. �
 ## Windows용 프로그램
 
 [Bann Audio Stream Sender 설치 및 사용 안내](stream-sender/) · [Windows MSI 다운로드](https://github.com/BannAudio/bann-audio-streaming-releases/releases/download/stream-sender-1.2.0/BannAudioStreamSender-1.2.0-x86.msi)
+
+## 구형 실피드1 OS 업그레이드
+
+[Linux OS 업그레이드 패키지 설치 방법](https://github.com/BannAudio/bann-audio-streaming-releases/releases/tag/sylphid1-os-20261231-net7) · **2026-12-31 릴리즈 · net7**
+
+경량 MPD를 처음 설치할 때 필요한 라이브러리의 버전 차이로 설치가 중단되던 문제를 해결했습니다. 새 OS의 웹 관리 화면에서 **MPD → 설치**를 누르면 필요한 라이브러리도 함께 업데이트됩니다.
+
+**이미 새 OS를 설치한 기기에는 OS 설치 명령을 다시 실행하지 마세요.** 기존 설정과 데이터가 삭제됩니다. MPD 설치에 문제가 있으면 오류 화면을 반오디오에 보내 주세요.
