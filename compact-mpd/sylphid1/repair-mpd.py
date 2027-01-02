@@ -22,7 +22,7 @@ HELPERS = {
 PATCHES = {
     "github_packages.py": (
         "6a1c3c0d542ba6027ab7746fd3e209b84f169fbafe0b2a012ae850c7b0b7c0a9",
-        "1bbcae9cdaf6933ff13cbfd597552cd13729e5374d8a3e29476ef09dd8ee1506",
+        "dbfb3c88c2820908de3f4d71f2fe0450faf841dba70edef6e82c9942e12898c9",
         [
             (209, 215, (
                 'def _fields(text):\n'
@@ -133,7 +133,6 @@ PATCHES = {
                 '                return [s for s in text.splitlines() if s.startswith(("Inst ", "Remv ", "Purg "))]\n'
                 '            if changes(run(*apt, "--simulate", "install", *paths)) != changes(plan):\n'
                 '                raise InstallError("changed")\n'
-                '        apt.append("--no-download")\n'
             )),
             (239, 241, (
                 ''
@@ -165,6 +164,8 @@ PATCHES = {
 }
 # End of patches
 
+NET7 = "1bbcae9cdaf6933ff13cbfd597552cd13729e5374d8a3e29476ef09dd8ee1506"
+
 
 class Stop(Exception):
     pass
@@ -192,12 +193,16 @@ def prepare():
         digest = sha256(original).hexdigest()
         if digest == after:
             continue
-        if digest != before:
+        if name == "github_packages.py" and digest == NET7:
+            # Both net7 and net6 repaired by the first tool have this exact file.
+            result = original.replace(b'        apt.append("--no-download")\n', b"", 1)
+        elif digest == before:
+            lines = original.decode("utf-8").splitlines(keepends=True)
+            for first, last, text in reversed(edits):
+                lines[first:last] = [text]
+            result = "".join(lines).encode("utf-8")
+        else:
             raise Stop("version")
-        lines = original.decode("utf-8").splitlines(keepends=True)
-        for first, last, text in reversed(edits):
-            lines[first:last] = [text]
-        result = "".join(lines).encode("utf-8")
         if sha256(result).hexdigest() != after:
             raise Stop("integrity")
         if path.suffix == ".py":
@@ -257,7 +262,10 @@ def start(boot, changes, install):
         raise Stop("platform")
     if app.status().get("phase") in app.ACTIVE or (RUNTIME / "approved.json").exists():
         raise Stop("busy")
-    versions = [gh.installed(n, app.run) for n in gh.PACKAGES["mpd"]]
+    def query(*args):
+        return subprocess.run(args, check=True, text=True, capture_output=True, timeout=20,
+                              env={**os.environ, "LC_ALL": "C"}).stdout.strip()
+    versions = [gh.installed(n, query) for n in gh.PACKAGES["mpd"]]
     if any(versions):
         gh.target("mpd", app.run)  # Reject partial, unmanaged or locally overridden installations.
     else:
@@ -333,6 +341,7 @@ if __name__ == "__main__":
             "platform": "대상 실피드1 OS가 아닙니다.",
             "unmanaged": "일부 구성 요소만 설치되어 있거나 다른 설치본이 있습니다. 임의로 삭제하지 마세요.",
             "download": "인터넷 연결을 확인한 뒤 다시 실행해 주세요.",
+            "install": "설치 기록은 sudo journalctl -u sylphid-web-install.service -n 40 --no-pager -o cat 명령으로 확인할 수 있습니다.",
             "timeout": "설치가 진행 중일 수 있습니다. 관리 화면에서 상태를 확인해 주세요.",
             "space": "저장 공간이 부족합니다.",
             "settings": "설치 후 실행 상태를 확인하지 못했습니다.",
