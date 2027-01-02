@@ -7,7 +7,9 @@ Bann Audio Stream Sender와 Stream Player의 공식 배포 저장소입니다. �
 
 ## 구형 실피드1 OS 업그레이드
 
-[Linux OS 업그레이드 패키지 설치 방법](https://github.com/BannAudio/bann-audio-streaming-releases/releases/tag/sylphid1-os-20270102-net9) · **2027-01-02 릴리즈 · net9**
+[Linux OS 업그레이드 패키지 설치 방법](sylphid1/) · [2027-01-02 릴리즈 · net9](https://github.com/BannAudio/bann-audio-streaming-releases/releases/tag/sylphid1-os-20270102-net9)
+
+OS가 업데이트되어도 **1단계 검증과 2단계 설치 명령은 바뀌지 않습니다.** 1단계에서 최신 버전을 검사하고, 2단계에서는 검증한 버전만 설치합니다.
 
 새 OS 설치 후 유선 LAN에서 [bann.local](http://bann.local/) 또는 [bann.local:8080](http://bann.local:8080/)을 통해 관리 화면을 열 때 실피드1이 일부 주소 조회에 응답하지 않던 문제를 수정했습니다. 경량 MPD와 UPnP 설치 개선 사항도 포함합니다.
 
