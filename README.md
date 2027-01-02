@@ -7,8 +7,8 @@ Bann Audio Stream Sender와 Stream Player의 공식 배포 저장소입니다. �
 
 ## 구형 실피드1 OS 업그레이드
 
-[Linux OS 업그레이드 패키지 설치 방법](https://github.com/BannAudio/bann-audio-streaming-releases/releases/tag/sylphid1-os-20261231-net7) · **2026-12-31 릴리즈 · net7**
+[Linux OS 업그레이드 패키지 설치 방법](https://github.com/BannAudio/bann-audio-streaming-releases/releases/tag/sylphid1-os-20270102-net8) · **2027-01-02 릴리즈 · net8**
 
-경량 MPD를 처음 설치할 때 필요한 라이브러리의 버전 차이로 설치가 중단되던 문제를 해결했습니다. 새 OS의 웹 관리 화면에서 **MPD → 설치**를 누르면 필요한 라이브러리도 함께 업데이트됩니다.
+경량 MPD와 UPnP 설치 파일을 내려받은 뒤 설치가 중단되던 문제를 해결했습니다. 새 OS의 웹 관리 화면에서 **MPD → 설치**를 누르면 두 프로그램이 함께 설치됩니다. 실피드1에서 처음 설치한 뒤 MPD 실행과 UPnP 장치 검색, 재생 상태 응답을 확인했습니다.
 
 **이미 새 OS를 설치한 기기에는 OS 설치 명령을 다시 실행하지 마세요.** 기존 설정과 데이터가 삭제됩니다. MPD 설치에 문제가 있으면 오류 화면을 반오디오에 보내 주세요.
