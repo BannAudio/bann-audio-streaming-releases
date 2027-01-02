@@ -147,6 +147,82 @@ PATCHES = {
             )),
         ]),
     "boot.js": (
+        "d5eed9075b52ad66be36d9d11b405c55f291433097b0a0bd5e559e493fa6835a",
+        "c5a64a4c5a7f32209ba5d16435b70c26470f3800d1f6379fbdb2477c2f2cff77",
+        [
+            (114, 115, (
+                '// The Bash installer can finish without this page seeing a single progress event.\n'
+                '// Remember only the acknowledged job timestamp, never a Bash credential.\n'
+                'const mpdSuccess = "경량 MPD와 UPnP 설치에 성공했습니다.";\n'
+                'let confirmedJob;\n'
+                'function confirmMpdResult(job) {\n'
+                '  if (!Number.isFinite(job.at) || document.querySelector("dialog[open]")) return;\n'
+                '  const key = "sylphid-mpd-confirmed";\n'
+                '  const id = String(job.at);\n'
+                '  if (confirmedJob === id) return;\n'
+                '  try { if (localStorage.getItem(key) === id) return; } catch { /* Storage is optional. */ }\n'
+                '  notice(mpdSuccess);\n'
+                '  const result = document.createElement("dialog");\n'
+                '  result.id = "mpd-result";\n'
+                '  result.setAttribute("aria-labelledby", "mpd-result-title");\n'
+                '  const title = document.createElement("h2");\n'
+                '  title.id = "mpd-result-title";\n'
+                '  title.textContent = "설치 완료";\n'
+                '  const text = document.createElement("p");\n'
+                '  text.textContent = mpdSuccess;\n'
+                '  const footer = document.createElement("footer");\n'
+                '  const ok = document.createElement("button");\n'
+                '  ok.type = "button";\n'
+                '  ok.textContent = "확인";\n'
+                '  ok.addEventListener("click", () => result.close());\n'
+                '  result.addEventListener("close", () => {\n'
+                '    confirmedJob = id;\n'
+                '    try { localStorage.setItem(key, id); } catch { /* Keep the in-page acknowledgement. */ }\n'
+                '    result.remove();\n'
+                '  });\n'
+                '  footer.append(ok);\n'
+                '  result.append(title, text, footer);\n'
+                '  document.body.append(result);\n'
+                '  result.showModal();\n'
+                '}\n'
+                '\n'
+                'function showJob(job, activity) {\n'
+            )),
+            (122, 122, (
+                '  const mpdDone = job.app === "mpd" && job.phase === "done" && !job.error &&\n'
+                '    saved.mpd === "on" && activity?.mpd === "active";\n'
+            )),
+            (131, 132, (
+                '  else if (mpdDone && wasInstalling) notice(mpdSuccess);\n'
+                '  else if (job.app === "mpd" && job.phase === "done" && wasInstalling) notice(problems.settings, true);\n'
+                '  else if (job.app !== "mpd" && job.phase === "done" && wasInstalling && saved[job.app] === "on") {\n'
+            )),
+            (134, 135, (
+                '  const terminal = document.getElementById("bash-window");\n'
+                '  if (terminal && !terminal.hidden) return;\n'
+                '  if (!terminal && wasInstalling && fromGitHub(job.app) && ["done", "removed", "updated"].includes(job.phase)) {\n'
+            )),
+            (138, 138, (
+                '    return;\n'
+            )),
+            (139, 139, (
+                '  if (mpdDone) confirmMpdResult(job);\n'
+            )),
+            (140, 140, (
+                '\n'
+                '// keys.js reactivates the main page after both "exit" and a terminal disconnect.\n'
+                '// The iframe may already have been removed when its final message is delivered.\n'
+                'const management = document.querySelector("main");\n'
+                'new MutationObserver(() => {\n'
+                '  if (!management.inert && !busy) refresh();\n'
+                '}).observe(management, {attributeFilter: ["inert"]});\n'
+            )),
+            (302, 303, (
+                '  showJob(data.installation, data.activity);\n'
+            )),
+        ]),
+}
+NET6_BOOT = (
         "9e03e115373bd384398442ed1b4b7b43d4c3b22d1e8ad688b7e1fbe4604bddc8",
         "d5eed9075b52ad66be36d9d11b405c55f291433097b0a0bd5e559e493fa6835a",
         [
@@ -160,8 +236,7 @@ PATCHES = {
             (168, 169, (
                 '        "Stream Player " + info.version + "을") + " 내려받아 설치합니다.\\n필요한 경우 관련 시스템 라이브러리도 업데이트합니다."\n'
             )),
-        ]),
-}
+        ])
 # End of patches
 
 NET7 = "1bbcae9cdaf6933ff13cbfd597552cd13729e5374d8a3e29476ef09dd8ee1506"
@@ -179,6 +254,13 @@ def check_path(path, *, folder=False):
         raise Stop("permissions")
 
 
+def patched(data, edits):
+    lines = data.decode("utf-8").splitlines(keepends=True)
+    for first, last, text in reversed(edits):
+        lines[first:last] = [text]
+    return "".join(lines).encode("utf-8")
+
+
 def prepare():
     check_path(WEB, folder=True)
     for name, digest in HELPERS.items():
@@ -193,14 +275,17 @@ def prepare():
         digest = sha256(original).hexdigest()
         if digest == after:
             continue
+        source = original
+        if name == "boot.js" and digest == NET6_BOOT[0]:
+            source = patched(original, NET6_BOOT[2])
+            digest = sha256(source).hexdigest()
+            if digest != NET6_BOOT[1]:
+                raise Stop("integrity")
         if name == "github_packages.py" and digest == NET7:
             # Both net7 and net6 repaired by the first tool have this exact file.
             result = original.replace(b'        apt.append("--no-download")\n', b"", 1)
         elif digest == before:
-            lines = original.decode("utf-8").splitlines(keepends=True)
-            for first, last, text in reversed(edits):
-                lines[first:last] = [text]
-            result = "".join(lines).encode("utf-8")
+            result = patched(source, edits)
         else:
             raise Stop("version")
         if sha256(result).hexdigest() != after:
@@ -297,8 +382,10 @@ def wait_for_job(app):
         if job.get("app") != "mpd":
             raise Stop("changed")
         if phase == "done":
+            if job.get("error"):
+                raise Stop(job["error"])
             app.github_packages.target("mpd", app.run)
-            print("경량 MPD와 UPnP 설치 완료. 관리 화면을 새로고침해 주세요.")
+            print("\n[설치 완료] 경량 MPD와 UPnP 설치에 성공했습니다.", flush=True)
             return
         if phase not in ("queued", "download", "install"):
             raise Stop(job.get("error") or "install")
@@ -325,6 +412,13 @@ def main():
             raise Stop(str(exc)) from exc
     if queued:
         wait_for_job(boot.app_install)
+    if sys.argv[1] == "--install":
+        print("관리 화면으로 돌아가면 F5를 눌러 설치 결과를 확인해 주세요.", flush=True)
+        if sys.stdin.isatty() and sys.stdout.isatty():
+            try:
+                input("확인 후 Enter를 누르세요. Bash를 마치려면 다음 줄에 exit를 입력하세요. ")
+            except (EOFError, KeyboardInterrupt):
+                pass
 
 
 if __name__ == "__main__":
